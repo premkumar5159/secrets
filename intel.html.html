@@ -1,0 +1,141 @@
+<<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Will You Be My Valentine? 💖</title>
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  overflow: hidden;
+  background: linear-gradient(135deg, #ff4e8a, #ff9ecf);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: Arial, sans-serif;
+  text-align: center;
+  color: white;
+}
+
+.container {
+  position: relative;
+  width: 100%;
+  max-width: 500px;
+  padding: 20px;
+}
+
+h1 {
+  font-size: 28px;
+  margin-bottom: 40px;
+}
+
+button {
+  padding: 12px 25px;
+  font-size: 18px;
+  border: none;
+  border-radius: 25px;
+  cursor: pointer;
+  position: absolute;
+  transition: 0.2s;
+}
+
+#yes {
+  background: #00ff88;
+  color: black;
+  left: 30%;
+  top: 65%;
+}
+
+#no {
+  background: #ff3333;
+  color: white;
+  left: 55%;
+  top: 65%;
+}
+
+.heart {
+  position: absolute;
+  font-size: 22px;
+  animation: explode 1s ease-out forwards;
+}
+
+@keyframes explode {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(var(--x), var(--y)) scale(2);
+    opacity: 0;
+  }
+}
+
+/* Mobile adjustments */
+@media (max-width: 600px) {
+  h1 {
+    font-size: 22px;
+  }
+
+  button {
+    font-size: 16px;
+    padding: 10px 20px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <h1>Will You Be My Valentine? 💖</h1>
+</div>
+
+<button id="yes" onclick="yesClick()">Yes 💘</button>
+<button id="no" 
+        onmouseover="moveNo()" 
+        ontouchstart="moveNo()">No 😢</button>
+
+<script>
+function moveNo() {
+  var noBtn = document.getElementById("no");
+
+  var x = Math.random() * (window.innerWidth - 100);
+  var y = Math.random() * (window.innerHeight - 50);
+
+  noBtn.style.left = x + "px";
+  noBtn.style.top = y + "px";
+}
+
+function yesClick() {
+  for (let i = 0; i < 30; i++) {
+    let heart = document.createElement("div");
+    heart.innerHTML = "❤️";
+    heart.className = "heart";
+
+    heart.style.left = window.innerWidth / 2 + "px";
+    heart.style.top = window.innerHeight / 2 + "px";
+
+    let x = (Math.random() - 0.5) * 500 + "px";
+    let y = (Math.random() - 0.5) * 500 + "px";
+
+    heart.style.setProperty('--x', x);
+    heart.style.setProperty('--y', y);
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+      heart.remove();
+    }, 1000);
+  }
+
+  setTimeout(() => {
+    document.body.innerHTML =
+    "<h1 style='font-size:32px;'>Will meet you tonight my love ❤️</h1>";
+  }, 1000);
+}
+</script>
+
+</body>
+</html>
